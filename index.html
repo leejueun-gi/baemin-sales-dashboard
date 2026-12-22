@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>제너럴아이디어 배민스토어 실시간 매출</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <style>
+    :root {
+      --ground: #F6F7F9;
+      --card: #FFFFFF;
+      --fill: #F3F4F6;
+      --text: #111214;
+      --quiet: #6B7078;
+      --faint: #9AA0A8;
+      --key: #000000;
+      --on-key: #FFFFFF;
+      --compare: #CBD2DB;
+      --red: #DC2626;
+      --blue: #2563EB;
+      --green: #15803D;
+      --track: rgba(17, 18, 20, 0.08);
+      --axis: rgba(17, 18, 20, 0.12);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #101114;
+        --card: #1B1D22;
+        --fill: rgba(255, 255, 255, 0.07);
+        --text: #F4F5F7;
+        --quiet: #B6BAC4;
+        --faint: #7E8490;
+        --key: #F4F5F7;
+        --on-key: #111214;
+        --compare: rgba(255, 255, 255, 0.24);
+        --red: #F87171;
+        --blue: #60A5FA;
+        --green: #4ADE80;
+        --track: rgba(255, 255, 255, 0.1);
+        --axis: rgba(255, 255, 255, 0.14);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--text);
+      font-family: Pretendard, system-ui, -apple-system, sans-serif;
+      font-variant-numeric: tabular-nums;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-tap-highlight-color: transparent;
+      padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 2px 2px;
+    }
+
+    .header-title {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--quiet);
+    }
+
+    .glyph {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 20px;
+      min-width: 0;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #263041 0%, #14181F 55%, #0E1116 100%) #14181F;
+      color: #FFFFFF;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-label {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.72);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .hero-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #4ADE80;
+    }
+
+    .hero-amount {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin: 4px 0 0;
+    }
+
+    .hero-amount .unit {
+      font-size: 20px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.72);
+      margin-left: 2px;
+    }
+
+    .hero-delta {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 6px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .hero-stat-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .hero-stat-val {
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 4px;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 720px) {
+      .hero-stat-val { font-size: 17px; }
+    }
+
+    .grid-2 {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 720px) {
+      body { padding: 24px 24px calc(40px + env(safe-area-inset-bottom)); }
+      .grid-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .hero-amount { font-size: 40px; }
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .section-meta {
+      font-size: 12px;
+      color: var(--quiet);
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .seg {
+      display: inline-flex;
+      background: var(--fill);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--quiet);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 0 14px;
+      min-height: 36px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out;
+    }
+
+    .seg button:active {
+      transform: scale(0.96);
+    }
+
+    .seg button.active {
+      background: var(--key);
+      color: var(--on-key);
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--quiet);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .chart-readout {
+      background: var(--fill);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .readout-label {
+      font-size: 13px;
+      color: var(--quiet);
+      font-weight: 500;
+    }
+
+    .readout-main {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .readout-val {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .readout-diff {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--quiet);
+    }
+
+    .readout-diff.up { color: var(--red); }
+    .readout-diff.down { color: var(--blue); }
+
+    .chart-box {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .bars-grid {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 6px;
+      height: 176px;
+      padding: 22px 2px 0;
+      border-bottom: 1px solid var(--axis);
+      width: 100%;
+    }
+
+    .bar-col {
+      flex: 1 1 0;
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      cursor: pointer;
+      background: none;
+      border: 0;
+      padding: 0;
+      font-family: inherit;
+      color: inherit;
+      transition: transform 120ms ease-out;
+    }
+
+    .bar-col:active { transform: scale(0.97); }
+
+    .bar-val-top {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--quiet);
+      white-space: nowrap;
+    }
+
+    .bar-col.selected .bar-val-top {
+      color: var(--text);
+    }
+
+    .bar-pair {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .bar-rect {
+      width: 16px;
+      max-width: 44%;
+      min-height: 4px;
+      border-radius: 6px 6px 2px 2px;
+      background: var(--key);
+      opacity: 0.35;
+      transition: height 220ms ease-out, opacity 120ms ease-out;
+    }
+
+    .bar-rect.prev {
+      background: var(--compare);
+      opacity: 1;
+    }
+
+    .bar-rect.empty {
+      background: var(--track);
+      opacity: 1;
+      min-height: 3px;
+    }
+
+    .bar-col.selected .bar-rect.cur,
+    .bar-col.latest .bar-rect.cur {
+      opacity: 1;
+    }
+
+    .bars-labels {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 2px 0;
+    }
+
+    .bar-lbl {
+      flex: 1 1 0;
+      min-width: 0;
+      text-align: center;
+      font-size: 11px;
+      color: var(--quiet);
+      font-weight: 500;
+      white-space: nowrap;
+      letter-spacing: -0.02em;
+    }
+
+    .bar-lbl.selected {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .chart-note {
+      font-size: 12px;
+      color: var(--quiet);
+      margin-top: 12px;
+      line-height: 1.45;
+    }
+
+    .store-list,
+    .product-list,
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .store-item {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .store-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .store-name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .store-figures {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .store-sub {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--quiet);
+      margin-left: 4px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--track);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--key);
+      transition: width 300ms ease-out;
+    }
+
+    .product-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 44px;
+    }
+
+    .rank {
+      width: 22px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--quiet);
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .product-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .product-name {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .product-sub {
+      font-size: 12px;
+      color: var(--quiet);
+      margin-top: 2px;
+    }
+
+    .product-amt {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .schedule-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .chip {
+      appearance: none;
+      border: 0;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: var(--fill);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out;
+    }
+
+    .chip:active {
+      transform: scale(0.96);
+    }
+
+    .chip-active {
+      background: var(--key);
+      color: var(--on-key);
+    }
+
+    .log-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 44px;
+    }
+
+    .log-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .log-time {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .log-note {
+      font-size: 12px;
+      color: var(--quiet);
+    }
+
+    .log-right {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .log-amt {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .log-orders {
+      font-size: 12px;
+      color: var(--quiet);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--quiet);
+      padding-top: 4px;
+      line-height: 1.5;
+    }
+
+    .footer-sub {
+      margin-top: 4px;
+    }
+
+    .empty {
+      font-size: 13px;
+      color: var(--quiet);
+      padding: 8px 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="header">
+      <div class="header-title">
+        <h1>제너럴아이디어 배민스토어 실시간 매출</h1>
+        <div class="subtitle" id="header-sub">본사 대시보드 · 2026-12-22 18:30 기준</div>
+      </div>
+    </header>
+
+    <section class="card hero" aria-label="오늘 매출 요약">
+      <div class="hero-top">
+        <div>
+          <div class="hero-label">
+            <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17V9"/><path d="M13 17V5"/><path d="M18 17v-5"/></svg>
+            <span id="hero-date">12/22 상품매출금액</span>
+          </div>
+          <div class="hero-amount" id="hero-amount">216,000<span class="unit">원</span></div>
+          <div class="hero-delta" id="hero-delta">18:05 대비 +1건 · +35,000원 (신사점 신규)</div>
+        </div>
+        <div class="hero-badge">
+          <span class="hero-dot" aria-hidden="true"></span>
+          <span id="hero-time">18:30</span>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-label">주문수</div>
+          <div class="hero-stat-val" id="stat-orders">5건</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-label">취소</div>
+          <div class="hero-stat-val" id="stat-cancels">0건 · 0.0%</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-label">객단가</div>
+          <div class="hero-stat-val" id="stat-aov">43,200원</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-label="추이 비교">
+      <div class="section-head">
+        <h2 class="section-title">추이 비교</h2>
+        <div class="seg" role="tablist" aria-label="지표 선택">
+          <button type="button" data-metric="sales" class="active">매출</button>
+          <button type="button" data-metric="orders">주문수</button>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="seg" role="tablist" aria-label="기간 보기">
+          <button type="button" data-mode="daily" class="active">일별</button>
+          <button type="button" data-mode="slots">시간대</button>
+          <button type="button" data-mode="monthly">월별</button>
+        </div>
+        <div class="legend" id="chart-legend">
+          <span class="legend-item"><span class="swatch" style="background: var(--key);"></span>오늘/선택</span>
+        </div>
+      </div>
+
+      <div class="chart-readout" id="chart-readout">
+        <span class="readout-label" id="readout-label">12/22 기준</span>
+        <span class="readout-main">
+          <span class="readout-val" id="readout-val">216,000원</span>
+          <span class="readout-diff" id="readout-diff">전일 데이터 없음</span>
+        </span>
+      </div>
+
+      <div class="chart-box">
+        <div class="bars-grid" id="bars-grid"></div>
+        <div class="bars-labels" id="bars-labels"></div>
+      </div>
+
+      <div class="chart-note" id="chart-note">
+        내일(12/23) 11:00부터 데이터가 쌓이면 일별 막대와 시간대별 전일 대비가 자동으로 채워져요.
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <div class="section-head">
+          <h2 class="section-title">지점별 현황</h2>
+          <span class="section-meta" id="store-meta">운영 5개 지점</span>
+        </div>
+        <div class="store-list" id="store-list"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2 class="section-title">판매 상위 상품</h2>
+          <span class="section-meta" id="product-meta">판매중 344개</span>
+        </div>
+        <div class="product-list" id="product-list"></div>
+      </section>
+    </div>
+
+    <section class="card" aria-label="오늘 주문 내역">
+      <div class="section-head">
+        <h2 class="section-title">주문 시간 내역</h2>
+        <span class="section-meta" id="order-list-meta">5건</span>
+      </div>
+      <div class="log-list" id="order-time-list"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2 class="section-title">업데이트 기록</h2>
+        <span class="section-meta">매일 5회 자동 집계</span>
+      </div>
+      <div class="schedule-strip" id="schedule-strip" role="tablist" aria-label="시간대 필터">
+        <button type="button" class="chip chip-active" data-log-slot="all">전체</button>
+        <button type="button" class="chip" data-log-slot="11:00">11:00</button>
+        <button type="button" class="chip" data-log-slot="13:00">13:00</button>
+        <button type="button" class="chip" data-log-slot="15:30">15:30</button>
+        <button type="button" class="chip" data-log-slot="18:00">18:00</button>
+        <button type="button" class="chip" data-log-slot="22:00">22:00</button>
+      </div>
+      <div class="log-list" id="log-list" style="margin-top: 16px;"></div>
+    </section>
+
+    <div class="footer-note" id="footer-note">
+      <div id="footer-updated">마지막 업데이트: 2026-12-22 18:30 · 자동 집계 (11:00 / 13:00 / 15:30 / 18:00 / 22:00)</div>
+      <div class="footer-sub">상품 가격 기준이며 실제 정산 금액과 다를 수 있어요.</div>
+    </div>
+  </main>
+
+  <script>
+    const DEFAULT_LATEST = {
+      date: "2026-12-22",
+      time: "18:30",
+      sales: 216000,
+      orders: 5,
+      completed: 4,
+      pickup: 0,
+      cancels: 0,
+      cancelRate: "0.0%",
+      activeStores: 5,
+      activeProducts: 344,
+      deltaText: "18:05 대비 +1건 · +35,000원 (신사점 신규)",
+      stores: [
+        { name: "신사점", salesLabel: "145,000원", salesApprox: 145000, orders: 3, cancels: 0 },
+        { name: "서울숲점", salesLabel: "71,000원", salesApprox: 71000, orders: 2, cancels: 0 },
+        { name: "한남점", salesLabel: "0원", salesApprox: 0, orders: 0, cancels: 0 },
+        { name: "현대아울렛 송도점", salesLabel: "0원", salesApprox: 0, orders: 0, cancels: 0 },
+        { name: "스타필드 고양점", salesLabel: "0원", salesApprox: 0, orders: 0, cancels: 0 }
+      ],
+      products: [
+        { rank: 1, name: "뉴베이직 원턱 세미 와이드 슬랙스 CHARCOAL", salesLabel: "59,000원", share: "27.3%", qty: 1 },
+        { rank: 2, name: "코듀로이 포인트 체크 셔츠 RED", salesLabel: "51,000원", share: "23.6%", qty: 1 },
+        { rank: 3, name: "아플리케 자수 버튼 카라 니트 RED", salesLabel: "47,000원", share: "21.8%", qty: 1 },
+        { rank: 4, name: "에센셜 크루넥 가디건 TOMATO", salesLabel: "35,000원", share: "16.2%", qty: 1 },
+        { rank: 5, name: "클래식 벨트 BLACK", salesLabel: "24,000원", share: "11.1%", qty: 1 }
+      ]
+    };
+
+    const DEFAULT_DAILY = [
+      { date: "2026-12-22", sales: 216000, orders: 5 }
+    ];
+
+    const DEFAULT_SLOTS = {
+      todayDate: "2026-12-22",
+      monthLabel: "12월 평균",
+      items: [
+        { slot: "10~12", label: "10:00~12:00", curSales: 24000, curOrders: 1, avgSales: 24000, avgOrders: 1 },
+        { slot: "12~14", label: "12:00~14:00", curSales: 157000, curOrders: 3, avgSales: 157000, avgOrders: 3 },
+        { slot: "14~16", label: "14:00~16:00", curSales: 0, curOrders: 0, avgSales: 0, avgOrders: 0 },
+        { slot: "16~18", label: "16:00~18:00", curSales: 0, curOrders: 0, avgSales: 0, avgOrders: 0 },
+        { slot: "18~20", label: "18:00~20:00", curSales: 35000, curOrders: 1, avgSales: 35000, avgOrders: 1 },
+        { slot: "20~22", label: "20:00~22:00", curSales: null, curOrders: null, avgSales: null, avgOrders: null }
+      ]
+    };
+
+    const DEFAULT_ORDERS = [
+      { date: "2026-12-22", time: "18:23", store: "신사점", product: "에센셜 크루넥 가디건 TOMATO (L)", amount: 35000, orderNo: "4688666486", method: "카카오T", status: "상품준비중" },
+      { date: "2026-12-22", time: "12:39", store: "서울숲점", product: "아플리케 자수 버튼 카라 니트 RED (L)", amount: 47000, orderNo: "4688579604", method: "배민라이더", status: "배달완료" },
+      { date: "2026-12-22", time: "12:29", store: "신사점", product: "코듀로이 포인트 체크 셔츠 RED (XL)", amount: 51000, orderNo: "4688577649", method: "카카오T", status: "배달완료" },
+      { date: "2026-12-22", time: "12:19", store: "신사점", product: "뉴베이직 원턱 세미 와이드 슬랙스 CHARCOAL (M)", amount: 59000, orderNo: "4688575467", method: "카카오T", status: "배달완료" },
+      { date: "2026-12-22", time: "11:38", store: "서울숲점", product: "클래식 벨트 BLACK (단품)", amount: 24000, orderNo: "4688566862", method: "배민라이더", status: "배달완료" }
+    ];
+
+    const DEFAULT_HISTORY = [
+      { date: "2026-12-22", time: "18:30", sales: 216000, orders: 5, note: "신사점 신규 +1건 (+35,000원)" },
+      { date: "2026-12-22", time: "18:00", sales: 181000, orders: 4, note: "누적 변동 없음" },
+      { date: "2026-12-22", time: "15:30", sales: 181000, orders: 4, note: "누적 변동 없음" },
+      { date: "2026-12-22", time: "13:00", sales: 181000, orders: 4, note: "신사 2 · 서울숲 2 (11:38~12:39)" },
+      { date: "2026-12-22", time: "11:00", sales: 0, orders: 0, note: "주문 없음" }
+    ];
+
+    let chartMode = "daily";
+    let chartMetric = "sales";
+    let logSlotFilter = "all";
+    let selectedIndex = null;
+
+    function fmtWon(n) {
+      return Number(n || 0).toLocaleString("ko-KR");
+    }
+
+    function fmtCompactWon(n) {
+      const v = Number(n || 0);
+      if (v === 0) return "0";
+      if (v >= 10000) {
+        const man = v / 10000;
+        return (Number.isInteger(man) ? man : man.toFixed(1)) + "만";
+      }
+      return (v / 1000).toFixed(0) + "천";
+    }
+
+    function fmtVal(n, metric) {
+      if (n === null || n === undefined) return "–";
+      return metric === "sales" ? fmtWon(n) + "원" : Number(n) + "건";
+    }
+
+    function fmtDiff(cur, prev, metric, label) {
+      if (cur === null || cur === undefined) return { text: "집계 전", cls: "" };
+      if (prev === null || prev === undefined) return { text: label + " 없음", cls: "" };
+      const diff = Number(cur) - Number(prev);
+      if (diff === 0) return { text: label + " 동일", cls: "" };
+      const sign = diff > 0 ? "+" : "";
+      const pct = prev > 0 ? " (" + sign + Math.round((diff / prev) * 100) + "%)" : "";
+      return {
+        text: label + " " + sign + (metric === "sales" ? fmtWon(diff) + "원" : diff + "건") + pct,
+        cls: diff > 0 ? "up" : "down"
+      };
+    }
+
+    function pickActiveSlot(timeStr) {
+      const m = String(timeStr || "").match(/(\d{1,2}):(\d{2})/);
+      if (!m) return "18:00";
+      const mins = Number(m[1]) * 60 + Number(m[2]);
+      if (mins < 12 * 60) return "11:00";
+      if (mins < 14 * 60 + 30) return "13:00";
+      if (mins < 17 * 60) return "15:30";
+      if (mins < 20 * 60) return "18:00";
+      return "22:00";
+    }
+
+    function shortDate(d) {
+      if (!d) return "";
+      const parts = String(d).split("-");
+      if (parts.length === 3) return Number(parts[1]) + "/" + Number(parts[2]);
+      return d;
+    }
+
+    function shortMonth(m) {
+      if (!m) return "";
+      const parts = String(m).split("-");
+      if (parts.length === 2) return parts[0].slice(2) + "." + Number(parts[1]) + "월";
+      return m;
+    }
+
+    function aggregateMonthly(daily) {
+      const map = new Map();
+      (Array.isArray(daily) ? daily : []).forEach((d) => {
+        if (!d || !d.date) return;
+        const ym = String(d.date).slice(0, 7);
+        const cur = map.get(ym) || { month: ym, sales: 0, orders: 0 };
+        cur.sales += Number(d.sales || 0);
+        cur.orders += Number(d.orders || 0);
+        map.set(ym, cur);
+      });
+      return Array.from(map.values()).sort((a, b) => a.month.localeCompare(b.month));
+    }
+
+    function renderChart() {
+      const daily = DEFAULT_DAILY;
+      const slots = DEFAULT_SLOTS;
+      const monthly = null;
+
+      document.querySelectorAll("[data-mode]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.mode === chartMode);
+      });
+      document.querySelectorAll("[data-metric]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.metric === chartMetric);
+      });
+
+      const legend = document.getElementById("chart-legend");
+      const grid = document.getElementById("bars-grid");
+      const labels = document.getElementById("bars-labels");
+      const note = document.getElementById("chart-note");
+      grid.innerHTML = "";
+      labels.innerHTML = "";
+
+      if (chartMode === "daily") {
+        const items = Array.isArray(daily) && daily.length ? daily.slice(-10) : DEFAULT_DAILY;
+        legend.innerHTML =
+          '<span class="legend-item"><span class="swatch" style="background: var(--key);"></span>일별 합계</span>';
+
+        const vals = items.map((d) => Number(chartMetric === "sales" ? d.sales : d.orders) || 0);
+        const maxVal = Math.max(1, ...vals);
+
+        if (selectedIndex === null || selectedIndex >= items.length) {
+          selectedIndex = items.length - 1;
+        }
+
+        items.forEach((d, idx) => {
+          const val = Number(chartMetric === "sales" ? d.sales : d.orders) || 0;
+          const pct = val > 0 ? Math.max(8, Math.round((val / maxVal) * 100)) : 2;
+          const isSel = idx === selectedIndex;
+
+          const col = document.createElement("button");
+          col.type = "button";
+          col.className = "bar-col" + (isSel ? " selected" : "") + (idx === items.length - 1 ? " latest" : "");
+          col.addEventListener("click", () => {
+            selectedIndex = idx;
+            renderChart();
+          });
+
+          const top = document.createElement("div");
+          top.className = "bar-val-top";
+          top.textContent = chartMetric === "sales" ? fmtCompactWon(val) : val + "건";
+
+          const pair = document.createElement("div");
+          pair.className = "bar-pair";
+
+          const rect = document.createElement("div");
+          rect.className = "bar-rect cur" + (val === 0 ? " empty" : "");
+          rect.style.height = pct + "%";
+
+          pair.appendChild(rect);
+          col.appendChild(top);
+          col.appendChild(pair);
+          grid.appendChild(col);
+
+          const lbl = document.createElement("div");
+          lbl.className = "bar-lbl" + (isSel ? " selected" : "");
+          lbl.textContent = shortDate(d.date);
+          labels.appendChild(lbl);
+        });
+
+        const curItem = items[selectedIndex];
+        const prevItem = selectedIndex > 0 ? items[selectedIndex - 1] : null;
+        const curV = chartMetric === "sales" ? curItem.sales : curItem.orders;
+        const prevV = prevItem ? (chartMetric === "sales" ? prevItem.sales : prevItem.orders) : null;
+        const diff = fmtDiff(curV, prevV, chartMetric, "전일 대비");
+
+        document.getElementById("readout-label").textContent = shortDate(curItem.date) + " 합계";
+        document.getElementById("readout-val").textContent = fmtVal(curV, chartMetric);
+        const diffEl = document.getElementById("readout-diff");
+        diffEl.textContent = diff.text;
+        diffEl.className = "readout-diff" + (diff.cls ? " " + diff.cls : "");
+
+        note.textContent = items.length < 2
+          ? "내일(12/23) 11:00부터 데이터가 쌓이면 일별 막대와 전일 대비 증감이 자동으로 채워져요."
+          : "막대를 눌러 날짜별 상세 금액과 전일 대비 증감을 확인하세요.";
+      } else if (chartMode === "monthly") {
+        const items = (Array.isArray(monthly) && monthly.length ? monthly : aggregateMonthly(daily)).slice(-12);
+        legend.innerHTML =
+          '<span class="legend-item"><span class="swatch" style="background: var(--key);"></span>월별 누적</span>';
+
+        const vals = items.map((m) => Number(chartMetric === "sales" ? m.sales : m.orders) || 0);
+        const maxVal = Math.max(1, ...vals);
+
+        if (selectedIndex === null || selectedIndex >= items.length) {
+          selectedIndex = items.length - 1;
+        }
+
+        items.forEach((m, idx) => {
+          const val = Number(chartMetric === "sales" ? m.sales : m.orders) || 0;
+          const pct = val > 0 ? Math.max(8, Math.round((val / maxVal) * 100)) : 2;
+          const isSel = idx === selectedIndex;
+
+          const col = document.createElement("button");
+          col.type = "button";
+          col.className = "bar-col" + (isSel ? " selected" : "") + (idx === items.length - 1 ? " latest" : "");
+          col.addEventListener("click", () => {
+            selectedIndex = idx;
+            renderChart();
+          });
+
+          const top = document.createElement("div");
+          top.className = "bar-val-top";
+          top.textContent = chartMetric === "sales" ? fmtCompactWon(val) : val + "건";
+
+          const pair = document.createElement("div");
+          pair.className = "bar-pair";
+
+          const rect = document.createElement("div");
+          rect.className = "bar-rect cur" + (val === 0 ? " empty" : "");
+          rect.style.height = pct + "%";
+
+          pair.appendChild(rect);
+          col.appendChild(top);
+          col.appendChild(pair);
+          grid.appendChild(col);
+
+          const lbl = document.createElement("div");
+          lbl.className = "bar-lbl" + (isSel ? " selected" : "");
+          lbl.textContent = shortMonth(m.month);
+          labels.appendChild(lbl);
+        });
+
+        const curItem = items[selectedIndex];
+        const prevItem = selectedIndex > 0 ? items[selectedIndex - 1] : null;
+        const curV = chartMetric === "sales" ? curItem.sales : curItem.orders;
+        const prevV = prevItem ? (chartMetric === "sales" ? prevItem.sales : prevItem.orders) : null;
+        const diff = fmtDiff(curV, prevV, chartMetric, "전월 대비");
+
+        document.getElementById("readout-label").textContent = shortMonth(curItem.month) + " 누적";
+        document.getElementById("readout-val").textContent = fmtVal(curV, chartMetric);
+        const diffEl = document.getElementById("readout-diff");
+        diffEl.textContent = diff.text;
+        diffEl.className = "readout-diff" + (diff.cls ? " " + diff.cls : "");
+
+        note.textContent = items.length < 2
+          ? "일별 집계가 쌓이면 월별로 자동 합산되고, 전월 대비 증감도 함께 비교해 드려요."
+          : "막대를 눌러 월별 누적 금액과 전월 대비 증감을 확인하세요.";
+      } else {
+        const items = slots && Array.isArray(slots.items) ? slots.items : DEFAULT_SLOTS.items;
+        const avgLbl = (slots && slots.monthLabel) ? slots.monthLabel : "월 평균";
+        const curLbl = slots && slots.todayDate ? shortDate(slots.todayDate) : "오늘";
+
+        legend.innerHTML =
+          '<span class="legend-item"><span class="swatch" style="background: var(--compare);"></span>' + avgLbl + '</span>' +
+          '<span class="legend-item"><span class="swatch" style="background: var(--key);"></span>' + curLbl + '</span>';
+
+        const allNums = [];
+        items.forEach((s) => {
+          const c = chartMetric === "sales" ? s.curSales : s.curOrders;
+          const a = chartMetric === "sales" ? s.avgSales : s.avgOrders;
+          if (c !== null && c !== undefined) allNums.push(Number(c));
+          if (a !== null && a !== undefined) allNums.push(Number(a));
+        });
+        const maxVal = Math.max(1, ...allNums);
+
+        if (selectedIndex === null || selectedIndex >= items.length) {
+          let peakIdx = 0;
+          let peakVal = -1;
+          items.forEach((s, i) => {
+            const c = chartMetric === "sales" ? s.curSales : s.curOrders;
+            if (c !== null && c !== undefined && Number(c) > peakVal) {
+              peakVal = Number(c);
+              peakIdx = i;
+            }
+          });
+          selectedIndex = peakIdx;
+        }
+
+        items.forEach((s, idx) => {
+          const cur = chartMetric === "sales" ? s.curSales : s.curOrders;
+          const avg = chartMetric === "sales" ? s.avgSales : s.avgOrders;
+          const isSel = idx === selectedIndex;
+
+          const col = document.createElement("button");
+          col.type = "button";
+          col.className = "bar-col" + (isSel ? " selected" : "");
+          col.addEventListener("click", () => {
+            selectedIndex = idx;
+            renderChart();
+          });
+
+          const top = document.createElement("div");
+          top.className = "bar-val-top";
+          top.textContent = cur === null || cur === undefined
+            ? "–"
+            : (chartMetric === "sales" ? fmtCompactWon(cur) : cur + "건");
+
+          const pair = document.createElement("div");
+          pair.className = "bar-pair";
+
+          const avgBar = document.createElement("div");
+          if (avg === null || avg === undefined) {
+            avgBar.className = "bar-rect prev empty";
+            avgBar.style.height = "3px";
+          } else {
+            avgBar.className = "bar-rect prev";
+            avgBar.style.height = (avg > 0 ? Math.max(8, Math.round((avg / maxVal) * 100)) : 2) + "%";
+          }
+
+          const curBar = document.createElement("div");
+          if (cur === null || cur === undefined) {
+            curBar.className = "bar-rect cur empty";
+            curBar.style.height = "3px";
+          } else {
+            curBar.className = "bar-rect cur";
+            curBar.style.height = (cur > 0 ? Math.max(8, Math.round((cur / maxVal) * 100)) : 2) + "%";
+          }
+
+          pair.appendChild(avgBar);
+          pair.appendChild(curBar);
+          col.appendChild(top);
+          col.appendChild(pair);
+          grid.appendChild(col);
+
+          const lbl = document.createElement("div");
+          lbl.className = "bar-lbl" + (isSel ? " selected" : "");
+          lbl.textContent = s.slot;
+          labels.appendChild(lbl);
+        });
+
+        const curItem = items[selectedIndex];
+        const curV = chartMetric === "sales" ? curItem.curSales : curItem.curOrders;
+        const avgV = chartMetric === "sales" ? curItem.avgSales : curItem.avgOrders;
+        const diff = fmtDiff(curV, avgV, chartMetric, avgLbl);
+
+        document.getElementById("readout-label").textContent = (curItem.label || curItem.slot) + " 판매";
+        document.getElementById("readout-val").textContent = fmtVal(curV, chartMetric);
+        const diffEl = document.getElementById("readout-diff");
+        diffEl.textContent = diff.text;
+        diffEl.className = "readout-diff" + (diff.cls ? " " + diff.cls : "");
+
+        note.textContent = "누적이 아닌 그 시간대에 새로 팔린 금액/건수예요. 회색 막대는 " + avgLbl + "으로, 매일 기록이 쌓일수록 정확해져요.";
+      }
+    }
+
+    function render() {
+      const latest = DEFAULT_LATEST;
+      const history = DEFAULT_HISTORY;
+
+      const sales = Number(latest.sales || 0);
+      const orders = Number(latest.orders || 0);
+      const cancels = Number(latest.cancels || 0);
+      const aov = orders > 0 ? Math.round(sales / orders) : 0;
+
+      document.getElementById("header-sub").textContent =
+        "본사 대시보드 · " + (latest.date || "") + " " + (latest.time || "") + " 기준";
+      document.getElementById("footer-updated").textContent =
+        "마지막 업데이트: " + (latest.date || "") + " " + (latest.time || "") +
+        " · 자동 집계 (11:00 / 13:00 / 15:30 / 18:00 / 22:00)";
+      document.getElementById("hero-date").textContent =
+        (latest.date ? shortDate(latest.date) + " " : "오늘 ") + "상품매출금액";
+      document.getElementById("hero-amount").innerHTML =
+        fmtWon(sales) + '<span class="unit">원</span>';
+      document.getElementById("hero-time").textContent = latest.time || "--:--";
+      document.getElementById("hero-delta").textContent =
+        latest.deltaText || "전일 비교 기준값이 아직 없어요";
+
+      document.getElementById("stat-orders").textContent = orders + "건";
+      document.getElementById("stat-cancels").textContent =
+        cancels + "건 (" + (latest.cancelRate || "0%") + ")";
+      document.getElementById("stat-aov").textContent =
+        orders > 0 ? fmtWon(aov) + "원" : "–";
+
+      document.getElementById("store-meta").textContent =
+        "운영 " + (latest.activeStores ?? 5) + "개 지점";
+      document.getElementById("product-meta").textContent =
+        "판매중 " + (latest.activeProducts ?? 344) + "개";
+
+      renderChart();
+
+      const storeList = document.getElementById("store-list");
+      storeList.innerHTML = "";
+      const stores = Array.isArray(latest.stores) ? latest.stores : [];
+      if (!stores.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "아직 집계된 주문 지점이 없어요.";
+        storeList.appendChild(empty);
+      } else {
+        const totalApprox = stores.reduce((acc, s) => acc + Number(s.salesApprox || 0), 0) || sales || 1;
+        stores.forEach((s) => {
+          const amt = Number(s.salesApprox || 0);
+          const pct = amt > 0 ? Math.max(4, Math.min(100, Math.round((amt / totalApprox) * 100))) : 0;
+          const item = document.createElement("div");
+          item.className = "store-item";
+          item.innerHTML =
+            '<div class="store-row">' +
+              '<span class="store-name"></span>' +
+              '<span class="store-figures"><span class="amt"></span><span class="store-sub"></span></span>' +
+            '</div>' +
+            '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div>';
+          item.querySelector(".store-name").textContent = s.name;
+          item.querySelector(".amt").textContent = s.salesLabel || (fmtWon(amt) + "원");
+          item.querySelector(".store-sub").textContent = s.orders + "건";
+          storeList.appendChild(item);
+        });
+      }
+
+      const productList = document.getElementById("product-list");
+      productList.innerHTML = "";
+      const products = Array.isArray(latest.products) ? latest.products : [];
+      if (!products.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "아직 집계된 판매 상품이 없어요.";
+        productList.appendChild(empty);
+      } else {
+        products.forEach((p, idx) => {
+          const row = document.createElement("div");
+          row.className = "product-item";
+          row.innerHTML =
+            '<div class="rank"></div>' +
+            '<div class="product-info">' +
+              '<div class="product-name"></div>' +
+              '<div class="product-sub"></div>' +
+            '</div>' +
+            '<div class="product-amt"></div>';
+          row.querySelector(".rank").textContent = p.rank || (idx + 1);
+          row.querySelector(".product-name").textContent = p.name;
+          row.querySelector(".product-sub").textContent =
+            p.qty + "개 판매" + (p.share ? " · 매출 비중 " + p.share : "");
+          row.querySelector(".product-amt").textContent = p.salesLabel || "";
+          productList.appendChild(row);
+        });
+      }
+
+      renderOrders();
+      renderLogs();
+    }
+
+    function renderOrders() {
+      const orders = DEFAULT_ORDERS;
+      const list = document.getElementById("order-time-list");
+      const meta = document.getElementById("order-list-meta");
+      list.innerHTML = "";
+      const items = Array.isArray(orders) ? orders : [];
+      meta.textContent = items.length + "건";
+      if (!items.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "오늘 접수된 주문이 아직 없어요.";
+        list.appendChild(empty);
+        return;
+      }
+      items.slice(0, 20).forEach((o) => {
+        const row = document.createElement("div");
+        row.className = "log-item";
+        row.innerHTML =
+          '<div class="log-left">' +
+            '<div class="log-time"></div>' +
+            '<div class="log-note"></div>' +
+          '</div>' +
+          '<div class="log-right">' +
+            '<div class="log-amt"></div>' +
+            '<div class="log-orders"></div>' +
+          '</div>';
+        row.querySelector(".log-time").textContent = (o.time || "") + " · " + (o.store || "");
+        row.querySelector(".log-note").textContent = o.product
+          ? o.product + (o.method ? " · " + o.method : "")
+          : ((o.method || "") + (o.orderNo ? " · #" + o.orderNo : ""));
+        row.querySelector(".log-amt").textContent = o.amount !== undefined && o.amount !== null
+          ? fmtWon(o.amount) + "원"
+          : (o.status || "");
+        row.querySelector(".log-orders").textContent = o.status || shortDate(o.date);
+        list.appendChild(row);
+      });
+    }
+
+    function renderLogs() {
+      const history = DEFAULT_HISTORY;
+      document.querySelectorAll("[data-log-slot]").forEach((el) => {
+        el.classList.toggle("chip-active", el.dataset.logSlot === logSlotFilter);
+      });
+
+      const logList = document.getElementById("log-list");
+      logList.innerHTML = "";
+      const allLogs = Array.isArray(history) ? history : [];
+      const logs = logSlotFilter === "all"
+        ? allLogs
+        : allLogs.filter((entry) => pickActiveSlot(entry.time) === logSlotFilter);
+
+      if (!logs.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = logSlotFilter === "all"
+          ? "아직 기록이 없어요."
+          : logSlotFilter + " 시간대 집계 기록이 아직 없어요.";
+        logList.appendChild(empty);
+      } else {
+        logs.slice(0, 12).forEach((entry) => {
+          const row = document.createElement("div");
+          row.className = "log-item";
+          row.innerHTML =
+            '<div class="log-left">' +
+              '<div class="log-time"></div>' +
+              '<div class="log-note"></div>' +
+            '</div>' +
+            '<div class="log-right">' +
+              '<div class="log-amt"></div>' +
+              '<div class="log-orders"></div>' +
+            '</div>';
+          row.querySelector(".log-time").textContent = shortDate(entry.date) + " " + (entry.time || "");
+          row.querySelector(".log-note").textContent = entry.note || "";
+          row.querySelector(".log-amt").textContent = fmtWon(entry.sales) + "원";
+          row.querySelector(".log-orders").textContent = (entry.orders ?? 0) + "건";
+          logList.appendChild(row);
+        });
+      }
+    }
+
+    document.querySelectorAll("[data-log-slot]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const slot = btn.dataset.logSlot;
+        logSlotFilter = (slot === logSlotFilter && slot !== "all") ? "all" : slot;
+        renderLogs();
+      });
+    });
+
+    document.querySelectorAll("[data-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        chartMode = btn.dataset.mode;
+        selectedIndex = null;
+        renderChart();
+      });
+    });
+
+    document.querySelectorAll("[data-metric]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        chartMetric = btn.dataset.metric;
+        renderChart();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
