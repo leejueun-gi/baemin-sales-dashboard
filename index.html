@@ -638,7 +638,7 @@
     <header class="header">
       <div class="header-title">
         <h1>제너럴아이디어 배민스토어 실시간 매출</h1>
-        <div class="subtitle" id="header-sub">본사 대시보드 · 2026-12-22 20:30 기준</div>
+        <div class="subtitle" id="header-sub">본사 대시보드 · 2026-12-22 21:00 기준</div>
       </div>
     </header>
 
@@ -650,11 +650,11 @@
             <span id="hero-date">12/22 상품매출금액</span>
           </div>
           <div class="hero-amount" id="hero-amount">216,000<span class="unit">원</span></div>
-          <div class="hero-delta" id="hero-delta">20:00 대비 변동 없음 · 배달완료 5건 (20:30 스냅샷)</div>
+          <div class="hero-delta" id="hero-delta">20:30 대비 변동 없음 · 배달완료 5건 (21:00 스냅샷)</div>
         </div>
         <div class="hero-badge">
           <span class="hero-dot" aria-hidden="true"></span>
-          <span id="hero-time">20:30</span>
+          <span id="hero-time">21:00</span>
         </div>
       </div>
 
@@ -755,7 +755,7 @@
     </section>
 
     <div class="footer-note" id="footer-note">
-      <div id="footer-updated">마지막 업데이트: 2026-12-22 20:30 · 자동 집계 (11:00 / 13:00 / 15:30 / 18:00 / 22:00)</div>
+      <div id="footer-updated">마지막 업데이트: 2026-12-22 21:00 · 자동 집계 (11:00 / 13:00 / 15:30 / 18:00 / 22:00)</div>
       <div class="footer-sub">상품 가격 기준이며 실제 정산 금액과 다를 수 있어요.</div>
     </div>
   </main>
@@ -763,7 +763,7 @@
   <script>
     const DEFAULT_LATEST = {
       date: "2026-12-22",
-      time: "20:30",
+      time: "21:00",
       sales: 216000,
       orders: 5,
       completed: 5,
@@ -772,7 +772,7 @@
       cancelRate: "0.0%",
       activeStores: 5,
       activeProducts: 344,
-      deltaText: "20:00 대비 변동 없음 · 배달완료 5건 (20:30 스냅샷)",
+      deltaText: "20:30 대비 변동 없음 · 배달완료 5건 (21:00 스냅샷)",
       stores: [
         { name: "신사점", salesLabel: "145,000원", salesApprox: 145000, orders: 3, cancels: 0 },
         { name: "서울숲점", salesLabel: "71,000원", salesApprox: 71000, orders: 2, cancels: 0 },
@@ -815,6 +815,7 @@
     ];
 
     const DEFAULT_HISTORY = [
+      { date: "2026-12-22", time: "21:00", sales: 216000, orders: 5, note: "변동 없음 · 20~22 0원 (21:00까지 집계 중)" },
       { date: "2026-12-22", time: "20:30", sales: 216000, orders: 5, note: "변동 없음 · 18~20 마감(35,000원 1건) · 20~22 0원 (20:30 스냅샷)" },
       { date: "2026-12-22", time: "20:00", sales: 216000, orders: 5, note: "변동 없음 · 배달완료 5건 (스냅샷 19:55)" },
       { date: "2026-12-22", time: "18:30", sales: 216000, orders: 5, note: "신사점 신규 +1건 (+35,000원)" },
