@@ -638,7 +638,7 @@
     <header class="header">
       <div class="header-title">
         <h1>제너럴아이디어 배민스토어 실시간 매출</h1>
-        <div class="subtitle" id="header-sub">본사 대시보드 · 2026-12-22 18:30 기준</div>
+        <div class="subtitle" id="header-sub">본사 대시보드 · 2026-12-22 20:00 기준</div>
       </div>
     </header>
 
@@ -650,11 +650,11 @@
             <span id="hero-date">12/22 상품매출금액</span>
           </div>
           <div class="hero-amount" id="hero-amount">216,000<span class="unit">원</span></div>
-          <div class="hero-delta" id="hero-delta">18:05 대비 +1건 · +35,000원 (신사점 신규)</div>
+          <div class="hero-delta" id="hero-delta">18:30 대비 변동 없음 · 배달완료 5건 (19:55 스냅샷)</div>
         </div>
         <div class="hero-badge">
           <span class="hero-dot" aria-hidden="true"></span>
-          <span id="hero-time">18:30</span>
+          <span id="hero-time">20:00</span>
         </div>
       </div>
 
@@ -755,7 +755,7 @@
     </section>
 
     <div class="footer-note" id="footer-note">
-      <div id="footer-updated">마지막 업데이트: 2026-12-22 18:30 · 자동 집계 (11:00 / 13:00 / 15:30 / 18:00 / 22:00)</div>
+      <div id="footer-updated">마지막 업데이트: 2026-12-22 20:00 · 자동 집계 (11:00 / 13:00 / 15:30 / 18:00 / 22:00)</div>
       <div class="footer-sub">상품 가격 기준이며 실제 정산 금액과 다를 수 있어요.</div>
     </div>
   </main>
@@ -763,16 +763,16 @@
   <script>
     const DEFAULT_LATEST = {
       date: "2026-12-22",
-      time: "18:30",
+      time: "20:00",
       sales: 216000,
       orders: 5,
-      completed: 4,
+      completed: 5,
       pickup: 0,
       cancels: 0,
       cancelRate: "0.0%",
       activeStores: 5,
       activeProducts: 344,
-      deltaText: "18:05 대비 +1건 · +35,000원 (신사점 신규)",
+      deltaText: "18:30 대비 변동 없음 · 배달완료 5건 (19:55 스냅샷)",
       stores: [
         { name: "신사점", salesLabel: "145,000원", salesApprox: 145000, orders: 3, cancels: 0 },
         { name: "서울숲점", salesLabel: "71,000원", salesApprox: 71000, orders: 2, cancels: 0 },
@@ -807,7 +807,7 @@
     };
 
     const DEFAULT_ORDERS = [
-      { date: "2026-12-22", time: "18:23", store: "신사점", product: "에센셜 크루넥 가디건 TOMATO (L)", amount: 35000, orderNo: "4688666486", method: "카카오T", status: "상품준비중" },
+      { date: "2026-12-22", time: "18:23", store: "신사점", product: "에센셜 크루넥 가디건 TOMATO (L)", amount: 35000, orderNo: "4688666486", method: "카카오T", status: "배달완료" },
       { date: "2026-12-22", time: "12:39", store: "서울숲점", product: "아플리케 자수 버튼 카라 니트 RED (L)", amount: 47000, orderNo: "4688579604", method: "배민라이더", status: "배달완료" },
       { date: "2026-12-22", time: "12:29", store: "신사점", product: "코듀로이 포인트 체크 셔츠 RED (XL)", amount: 51000, orderNo: "4688577649", method: "카카오T", status: "배달완료" },
       { date: "2026-12-22", time: "12:19", store: "신사점", product: "뉴베이직 원턱 세미 와이드 슬랙스 CHARCOAL (M)", amount: 59000, orderNo: "4688575467", method: "카카오T", status: "배달완료" },
@@ -815,6 +815,7 @@
     ];
 
     const DEFAULT_HISTORY = [
+      { date: "2026-12-22", time: "20:00", sales: 216000, orders: 5, note: "변동 없음 · 배달완료 5건 (스냅샷 19:55)" },
       { date: "2026-12-22", time: "18:30", sales: 216000, orders: 5, note: "신사점 신규 +1건 (+35,000원)" },
       { date: "2026-12-22", time: "18:00", sales: 181000, orders: 4, note: "누적 변동 없음" },
       { date: "2026-12-22", time: "15:30", sales: 181000, orders: 4, note: "누적 변동 없음" },
