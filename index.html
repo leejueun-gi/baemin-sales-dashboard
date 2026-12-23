@@ -638,7 +638,7 @@
     <header class="header">
       <div class="header-title">
         <h1>제너럴아이디어 배민스토어 실시간 매출</h1>
-        <div class="subtitle" id="header-sub">본사 대시보드 · 2026-12-23 15:00 기준</div>
+        <div class="subtitle" id="header-sub">본사 대시보드 · 2026-12-23 15:30 기준</div>
       </div>
     </header>
 
@@ -650,11 +650,11 @@
             <span id="hero-date">12/23 상품매출금액</span>
           </div>
           <div class="hero-amount" id="hero-amount">138,000<span class="unit">원</span></div>
-          <div class="hero-delta" id="hero-delta">14:30 대비 +1건 · +138,000원 (신사점 신규 · 14:55 스냅샷)</div>
+          <div class="hero-delta" id="hero-delta">15:00 대비 변동 없음 · 카카오T 배차수락 (15:30 스냅샷)</div>
         </div>
         <div class="hero-badge">
           <span class="hero-dot" aria-hidden="true"></span>
-          <span id="hero-time">15:00</span>
+          <span id="hero-time">15:30</span>
         </div>
       </div>
 
@@ -743,7 +743,7 @@
     </section>
 
     <div class="footer-note" id="footer-note">
-      <div id="footer-updated">마지막 업데이트: 2026-12-23 15:00 · 자동 집계 (11:00 / 13:00 / 15:30 / 18:00 / 22:00)</div>
+      <div id="footer-updated">마지막 업데이트: 2026-12-23 15:30 · 자동 집계 (11:00 / 13:00 / 15:30 / 18:00 / 22:00)</div>
       <div class="footer-sub">상품 가격 기준이며 실제 정산 금액과 다를 수 있어요.</div>
     </div>
   </main>
@@ -751,7 +751,7 @@
   <script>
     const DEFAULT_LATEST = {
       date: "2026-12-23",
-      time: "15:00",
+      time: "15:30",
       sales: 138000,
       orders: 1,
       completed: 0,
@@ -761,7 +761,7 @@
       couponTotal: 10000,
       activeStores: 5,
       activeProducts: 344,
-      deltaText: "14:30 대비 +1건 · +138,000원 (신사점 신규 · 14:55 스냅샷)",
+      deltaText: "15:00 대비 변동 없음 · 카카오T 배차수락 (15:30 스냅샷)",
       stores: [
         { name: "신사점", salesLabel: "138,000원", salesApprox: 138000, orders: 1, cancels: 0 },
         { name: "서울숲점", salesLabel: "0원", salesApprox: 0, orders: 0, cancels: 0 },
@@ -798,6 +798,7 @@
     ];
 
     const DEFAULT_HISTORY = [
+      { date: "2026-12-23", time: "15:30", sales: 138000, orders: 1, note: "변동 없음 · 주문 4688850288 상품준비중 · 카카오T 배차수락(15:00 배차대기 → 배차수락) · 15:30 스냅샷" },
       { date: "2026-12-23", time: "15:00", sales: 138000, orders: 1, note: "신사점 신규 +1건 (+138,000원) · 리버시블 무스탕 하프 코트 BROWN(M) · 헤어리 노르딕 니트 풀오버 VIOLET(M) · 14:55 스냅샷" },
       { date: "2026-12-23", time: "14:30", sales: 0, orders: 0, note: "오늘 주문 없음 · 변동 없음 (14:30 기준 · 12/22 마감 226,000원)" },
       { date: "2026-12-23", time: "14:00", sales: 0, orders: 0, note: "오늘 주문 없음 · 변동 없음 (14:00 기준 · 12/22 마감 226,000원)" },
@@ -816,8 +817,7 @@
       { date: "2026-12-22", time: "20:00", sales: 216000, orders: 5, note: "변동 없음 · 배달완료 5건 (스냅샷 19:55)" },
       { date: "2026-12-22", time: "18:30", sales: 216000, orders: 5, note: "신사점 신규 +1건 (+35,000원)" },
       { date: "2026-12-22", time: "18:00", sales: 181000, orders: 4, note: "누적 변동 없음" },
-      { date: "2026-12-22", time: "15:30", sales: 181000, orders: 4, note: "누적 변동 없음" },
-      { date: "2026-12-22", time: "13:00", sales: 181000, orders: 4, note: "신사 2 · 서울숲 2 (11:38~12:39)" }
+      { date: "2026-12-22", time: "15:30", sales: 181000, orders: 4, note: "누적 변동 없음" }
     ];
 
     let chartMode = "daily";
