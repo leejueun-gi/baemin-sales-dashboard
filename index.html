@@ -171,7 +171,7 @@
 
     .hero-stats {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
     }
 
@@ -671,6 +671,10 @@
           <div class="hero-stat-label">객단가</div>
           <div class="hero-stat-val" id="stat-aov">43,200원</div>
         </div>
+        <div class="hero-stat">
+          <div class="hero-stat-label">쿠폰 적용 금액</div>
+          <div class="hero-stat-val" id="stat-coupon">10,000원</div>
+        </div>
       </div>
     </section>
 
@@ -770,6 +774,7 @@
       pickup: 0,
       cancels: 0,
       cancelRate: "0.0%",
+      couponTotal: 10000,
       activeStores: 5,
       activeProducts: 344,
       deltaText: "21:30 대비 변동 없음 · 배달완료 5건 (22:00 마감)",
@@ -807,11 +812,11 @@
     };
 
     const DEFAULT_ORDERS = [
-      { date: "2026-12-22", time: "18:23", store: "신사점", product: "에센셜 크루넥 가디건 TOMATO (L)", amount: 35000, orderNo: "4688666486", method: "카카오T", status: "배달완료" },
-      { date: "2026-12-22", time: "12:39", store: "서울숲점", product: "아플리케 자수 버튼 카라 니트 RED (L)", amount: 47000, orderNo: "4688579604", method: "배민라이더", status: "배달완료" },
-      { date: "2026-12-22", time: "12:29", store: "신사점", product: "코듀로이 포인트 체크 셔츠 RED (XL)", amount: 51000, orderNo: "4688577649", method: "카카오T", status: "배달완료" },
-      { date: "2026-12-22", time: "12:19", store: "신사점", product: "뉴베이직 원턱 세미 와이드 슬랙스 CHARCOAL (M)", amount: 59000, orderNo: "4688575467", method: "카카오T", status: "배달완료" },
-      { date: "2026-12-22", time: "11:38", store: "서울숲점", product: "클래식 벨트 BLACK (단품)", amount: 24000, orderNo: "4688566862", method: "배민라이더", status: "배달완료" }
+      { date: "2026-12-22", time: "18:23", store: "신사점", product: "에센셜 크루넥 가디건 TOMATO (L)", amount: 35000, coupon: 0, orderNo: "4688666486", method: "카카오T", status: "배달완료" },
+      { date: "2026-12-22", time: "12:39", store: "서울숲점", product: "아플리케 자수 버튼 카라 니트 RED (L)", amount: 47000, coupon: 0, orderNo: "4688579604", method: "배민라이더", status: "배달완료" },
+      { date: "2026-12-22", time: "12:29", store: "신사점", product: "코듀로이 포인트 체크 셔츠 RED (XL)", amount: 51000, coupon: 5000, orderNo: "4688577649", method: "카카오T", status: "배달완료" },
+      { date: "2026-12-22", time: "12:19", store: "신사점", product: "뉴베이직 원턱 세미 와이드 슬랙스 CHARCOAL (M)", amount: 59000, coupon: 5000, orderNo: "4688575467", method: "카카오T", status: "배달완료" },
+      { date: "2026-12-22", time: "11:38", store: "서울숲점", product: "클래식 벨트 BLACK (단품)", amount: 24000, coupon: 0, orderNo: "4688566862", method: "배민라이더", status: "배달완료" }
     ];
 
     const DEFAULT_HISTORY = [
@@ -1170,6 +1175,9 @@
         cancels + "건 (" + (latest.cancelRate || "0%") + ")";
       document.getElementById("stat-aov").textContent =
         orders > 0 ? fmtWon(aov) + "원" : "–";
+      const couponTotal = Number(latest.couponTotal || 0);
+      const couponEl = document.getElementById("stat-coupon");
+      if (couponEl) couponEl.textContent = fmtWon(couponTotal) + "원";
 
       document.getElementById("store-meta").textContent =
         "운영 " + (latest.activeStores ?? 5) + "개 지점";
@@ -1267,9 +1275,10 @@
             '<div class="log-orders"></div>' +
           '</div>';
         row.querySelector(".log-time").textContent = (o.time || "") + " · " + (o.store || "");
-        row.querySelector(".log-note").textContent = o.product
+        const couponTag = Number(o.coupon || 0) > 0 ? " · 배민쿠폰 " + fmtWon(o.coupon) + "원" : "";
+        row.querySelector(".log-note").textContent = (o.product
           ? o.product + (o.method ? " · " + o.method : "")
-          : ((o.method || "") + (o.orderNo ? " · #" + o.orderNo : ""));
+          : ((o.method || "") + (o.orderNo ? " · #" + o.orderNo : ""))) + couponTag;
         row.querySelector(".log-amt").textContent = o.amount !== undefined && o.amount !== null
           ? fmtWon(o.amount) + "원"
           : (o.status || "");
