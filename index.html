@@ -781,11 +781,11 @@
         { name: "스타필드 고양점", salesLabel: "0원", salesApprox: 0, orders: 0, cancels: 0 }
       ],
       products: [
-        { rank: 1, name: "뉴베이직 원턱 세미 와이드 슬랙스 CHARCOAL", size: "M", salesLabel: "59,000원", share: "27.3%", qty: 1 },
-        { rank: 2, name: "코듀로이 포인트 체크 셔츠 RED", size: "XL", salesLabel: "51,000원", share: "23.6%", qty: 1 },
-        { rank: 3, name: "아플리케 자수 버튼 카라 니트 RED", size: "L", salesLabel: "47,000원", share: "21.8%", qty: 1 },
-        { rank: 4, name: "에센셜 크루넥 가디건 TOMATO", size: "L", salesLabel: "35,000원", share: "16.2%", qty: 1 },
-        { rank: 5, name: "클래식 벨트 BLACK", size: "단품", salesLabel: "24,000원", share: "11.1%", qty: 1 }
+        { rank: 1, name: "뉴베이직 원턱 세미 와이드 슬랙스 CHARCOAL", size: "M", sku: "GF3LPT509CHM", salesLabel: "59,000원", share: "27.3%", qty: 1 },
+        { rank: 2, name: "코듀로이 포인트 체크 셔츠 RED", size: "XL", sku: "GF3USH001REXL", salesLabel: "51,000원", share: "23.6%", qty: 1 },
+        { rank: 3, name: "아플리케 자수 버튼 카라 니트 RED", size: "L", sku: "GF3UKP004REL", salesLabel: "47,000원", share: "21.8%", qty: 1 },
+        { rank: 4, name: "에센셜 크루넥 가디건 TOMATO", size: "L", sku: "WBD3L04501TOL / GF7LKC501TOL", salesLabel: "35,000원", share: "16.2%", qty: 1 },
+        { rank: 5, name: "클래식 벨트 BLACK", size: "단품", sku: "GF3LET501BKF", salesLabel: "24,000원", share: "11.1%", qty: 1 }
       ]
     };
 
@@ -1228,7 +1228,9 @@
           row.querySelector(".rank").textContent = p.rank || (idx + 1);
           row.querySelector(".product-name").textContent = p.name;
           row.querySelector(".product-sub").textContent =
-            (p.size ? "사이즈 " + p.size + " · " : "") + p.qty + "개 판매" + (p.share ? " · 매출 비중 " + p.share : "");
+            (p.size ? "사이즈 " + p.size + " · " : "") +
+            (p.sku ? "품번 " + p.sku + " · " : "") +
+            p.qty + "개 판매" + (p.share ? " · 매출 비중 " + p.share : "");
           row.querySelector(".product-amt").textContent = p.salesLabel || "";
           productList.appendChild(row);
         });
