@@ -742,22 +742,6 @@
       <div class="log-list" id="order-time-list"></div>
     </section>
 
-    <section class="card">
-      <div class="section-head">
-        <h2 class="section-title">업데이트 기록</h2>
-        <span class="section-meta">매일 5회 자동 집계</span>
-      </div>
-      <div class="schedule-strip" id="schedule-strip" role="tablist" aria-label="시간대 필터">
-        <button type="button" class="chip chip-active" data-log-slot="all">전체</button>
-        <button type="button" class="chip" data-log-slot="11:00">11:00</button>
-        <button type="button" class="chip" data-log-slot="13:00">13:00</button>
-        <button type="button" class="chip" data-log-slot="15:30">15:30</button>
-        <button type="button" class="chip" data-log-slot="18:00">18:00</button>
-        <button type="button" class="chip" data-log-slot="22:00">22:00</button>
-      </div>
-      <div class="log-list" id="log-list" style="margin-top: 16px;"></div>
-    </section>
-
     <div class="footer-note" id="footer-note">
       <div id="footer-updated">마지막 업데이트: 2026-12-22 22:00 · 자동 집계 (11:00 / 13:00 / 15:30 / 18:00 / 22:00)</div>
       <div class="footer-sub">상품 가격 기준이며 실제 정산 금액과 다를 수 있어요.</div>
@@ -1288,12 +1272,12 @@
     }
 
     function renderLogs() {
+      const logList = document.getElementById("log-list");
+      if (!logList) return;
       const history = DEFAULT_HISTORY;
       document.querySelectorAll("[data-log-slot]").forEach((el) => {
         el.classList.toggle("chip-active", el.dataset.logSlot === logSlotFilter);
       });
-
-      const logList = document.getElementById("log-list");
       logList.innerHTML = "";
       const allLogs = Array.isArray(history) ? history : [];
       const logs = logSlotFilter === "all"
