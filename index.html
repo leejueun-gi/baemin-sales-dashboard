@@ -638,7 +638,7 @@
     <header class="header">
       <div class="header-title">
         <h1>제너럴아이디어 배민스토어 실시간 매출</h1>
-        <div class="subtitle" id="header-sub">본사 대시보드 · 2026-12-23 13:00 기준</div>
+        <div class="subtitle" id="header-sub">본사 대시보드 · 2026-12-23 13:30 기준</div>
       </div>
     </header>
 
@@ -650,11 +650,11 @@
             <span id="hero-date">12/23 상품매출금액</span>
           </div>
           <div class="hero-amount" id="hero-amount">0<span class="unit">원</span></div>
-          <div class="hero-delta" id="hero-delta">오늘 신규 주문 없음 · 12:30 대비 변동 없음 (13:00 기준)</div>
+          <div class="hero-delta" id="hero-delta">오늘 신규 주문 없음 · 13:00 대비 변동 없음 (13:30 기준)</div>
         </div>
         <div class="hero-badge">
           <span class="hero-dot" aria-hidden="true"></span>
-          <span id="hero-time">13:00</span>
+          <span id="hero-time">13:30</span>
         </div>
       </div>
 
@@ -743,7 +743,7 @@
     </section>
 
     <div class="footer-note" id="footer-note">
-      <div id="footer-updated">마지막 업데이트: 2026-12-23 13:00 · 자동 집계 (11:00 / 13:00 / 15:30 / 18:00 / 22:00)</div>
+      <div id="footer-updated">마지막 업데이트: 2026-12-23 13:30 · 자동 집계 (11:00 / 13:00 / 15:30 / 18:00 / 22:00)</div>
       <div class="footer-sub">상품 가격 기준이며 실제 정산 금액과 다를 수 있어요.</div>
     </div>
   </main>
@@ -751,7 +751,7 @@
   <script>
     const DEFAULT_LATEST = {
       date: "2026-12-23",
-      time: "13:00",
+      time: "13:30",
       sales: 0,
       orders: 0,
       completed: 0,
@@ -761,7 +761,7 @@
       couponTotal: 0,
       activeStores: 5,
       activeProducts: 344,
-      deltaText: "오늘 신규 주문 없음 · 12:30 대비 변동 없음 (13:00 기준)",
+      deltaText: "오늘 신규 주문 없음 · 13:00 대비 변동 없음 (13:30 기준)",
       stores: [
         { name: "신사점", salesLabel: "0원", salesApprox: 0, orders: 0, cancels: 0 },
         { name: "서울숲점", salesLabel: "0원", salesApprox: 0, orders: 0, cancels: 0 },
@@ -793,6 +793,7 @@
     const DEFAULT_ORDERS = [];
 
     const DEFAULT_HISTORY = [
+      { date: "2026-12-23", time: "13:30", sales: 0, orders: 0, note: "오늘 주문 없음 · 변동 없음 (13:30 기준 · 12/22 마감 226,000원)" },
       { date: "2026-12-23", time: "13:00", sales: 0, orders: 0, note: "오늘 주문 없음 · 변동 없음 (13:00 기준 · 12/22 마감 226,000원)" },
       { date: "2026-12-23", time: "12:30", sales: 0, orders: 0, note: "오늘 주문 없음 · 변동 없음 (12:30 기준 · 12/22 마감 226,000원)" },
       { date: "2026-12-23", time: "12:10", sales: 0, orders: 0, note: "수동 갱신 · 오늘 주문 없음 · 변동 없음 (12:10 기준 · 12/22 마감 226,000원)" },
