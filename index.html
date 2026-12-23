@@ -669,7 +669,7 @@
         </div>
         <div class="hero-stat">
           <div class="hero-stat-label">객단가</div>
-          <div class="hero-stat-val" id="stat-aov">43,200원</div>
+          <div class="hero-stat-val" id="stat-aov">45,200원</div>
         </div>
         <div class="hero-stat">
           <div class="hero-stat-label">쿠폰 적용 금액</div>
@@ -768,7 +768,7 @@
     const DEFAULT_LATEST = {
       date: "2026-12-22",
       time: "22:00",
-      sales: 216000,
+      sales: 226000,
       orders: 5,
       completed: 5,
       pickup: 0,
@@ -777,32 +777,32 @@
       couponTotal: 10000,
       activeStores: 5,
       activeProducts: 344,
-      deltaText: "21:30 대비 변동 없음 · 배달완료 5건 (22:00 마감)",
+      deltaText: "사내 ERP 기준 · 배달완료 5건 (서울숲 벨트 34,000원)",
       stores: [
         { name: "신사점", salesLabel: "145,000원", salesApprox: 145000, orders: 3, cancels: 0 },
-        { name: "서울숲점", salesLabel: "71,000원", salesApprox: 71000, orders: 2, cancels: 0 },
+        { name: "서울숲점", salesLabel: "81,000원", salesApprox: 81000, orders: 2, cancels: 0 },
         { name: "한남점", salesLabel: "0원", salesApprox: 0, orders: 0, cancels: 0 },
         { name: "현대아울렛 송도점", salesLabel: "0원", salesApprox: 0, orders: 0, cancels: 0 },
         { name: "스타필드 고양점", salesLabel: "0원", salesApprox: 0, orders: 0, cancels: 0 }
       ],
       products: [
-        { rank: 1, name: "뉴베이직 원턱 세미 와이드 슬랙스 CHARCOAL", size: "M", sku: "GF3LPT509CHM", salesLabel: "59,000원", share: "27.3%", qty: 1 },
-        { rank: 2, name: "코듀로이 포인트 체크 셔츠 RED", size: "XL", sku: "GF3USH001REXL", salesLabel: "51,000원", share: "23.6%", qty: 1 },
-        { rank: 3, name: "아플리케 자수 버튼 카라 니트 RED", size: "L", sku: "GF3UKP004REL", salesLabel: "47,000원", share: "21.8%", qty: 1 },
-        { rank: 4, name: "에센셜 크루넥 가디건 TOMATO", size: "L", sku: "GF7LKC501TOL", salesLabel: "35,000원", share: "16.2%", qty: 1 },
-        { rank: 5, name: "클래식 벨트 BLACK", size: "단품", sku: "GF3LET501BKF", salesLabel: "24,000원", share: "11.1%", qty: 1 }
+        { rank: 1, name: "뉴베이직 원턱 세미 와이드 슬랙스 CHARCOAL", size: "M", sku: "GF3LPT509CHM", salesLabel: "59,000원", share: "26.1%", qty: 1 },
+        { rank: 2, name: "코듀로이 포인트 체크 셔츠 RED", size: "XL", sku: "GF3USH001REXL", salesLabel: "51,000원", share: "22.6%", qty: 1 },
+        { rank: 3, name: "아플리케 자수 버튼 카라 니트 RED", size: "L", sku: "GF3UKP004REL", salesLabel: "47,000원", share: "20.8%", qty: 1 },
+        { rank: 4, name: "에센셜 크루넥 가디건 TOMATO", size: "L", sku: "GF7LKC501TOL", salesLabel: "35,000원", share: "15.5%", qty: 1 },
+        { rank: 5, name: "클래식 벨트 BLACK", size: "단품", sku: "GF3LET501BKF", salesLabel: "34,000원", share: "15.0%", qty: 1 }
       ]
     };
 
     const DEFAULT_DAILY = [
-      { date: "2026-12-22", sales: 216000, orders: 5 }
+      { date: "2026-12-22", sales: 226000, orders: 5 }
     ];
 
     const DEFAULT_SLOTS = {
       todayDate: "2026-12-22",
       monthLabel: "12월 평균",
       items: [
-        { slot: "10~12", label: "10:00~12:00", curSales: 24000, curOrders: 1, avgSales: 24000, avgOrders: 1 },
+        { slot: "10~12", label: "10:00~12:00", curSales: 34000, curOrders: 1, avgSales: 34000, avgOrders: 1 },
         { slot: "12~14", label: "12:00~14:00", curSales: 157000, curOrders: 3, avgSales: 157000, avgOrders: 3 },
         { slot: "14~16", label: "14:00~16:00", curSales: 0, curOrders: 0, avgSales: 0, avgOrders: 0 },
         { slot: "16~18", label: "16:00~18:00", curSales: 0, curOrders: 0, avgSales: 0, avgOrders: 0 },
@@ -816,7 +816,7 @@
       { date: "2026-12-22", time: "12:39", store: "서울숲점", product: "아플리케 자수 버튼 카라 니트 RED (L)", amount: 47000, coupon: 0, orderNo: "4688579604", method: "배민라이더", status: "배달완료" },
       { date: "2026-12-22", time: "12:29", store: "신사점", product: "코듀로이 포인트 체크 셔츠 RED (XL)", amount: 51000, coupon: 5000, orderNo: "4688577649", method: "카카오T", status: "배달완료" },
       { date: "2026-12-22", time: "12:19", store: "신사점", product: "뉴베이직 원턱 세미 와이드 슬랙스 CHARCOAL (M)", amount: 59000, coupon: 5000, orderNo: "4688575467", method: "카카오T", status: "배달완료" },
-      { date: "2026-12-22", time: "11:38", store: "서울숲점", product: "클래식 벨트 BLACK (단품)", amount: 24000, coupon: 0, orderNo: "4688566862", method: "배민라이더", status: "배달완료" }
+      { date: "2026-12-22", time: "11:38", store: "서울숲점", product: "클래식 벨트 BLACK (단품)", amount: 34000, coupon: 0, orderNo: "4688566862", method: "배민라이더", status: "배달완료" }
     ];
 
     const DEFAULT_HISTORY = [
